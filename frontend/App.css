@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+
+@theme {
+    --color-blood: #831814;
+}

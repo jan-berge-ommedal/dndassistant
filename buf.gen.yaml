@@ -1,0 +1,28 @@
+version: v2
+clean: false
+managed:
+  enabled: true
+  override:
+    - file_option: go_package_prefix
+      value: github.com/bufbuild/buf-examples/gen
+plugins:
+  - remote: buf.build/protocolbuffers/java:v33.1
+    out: backend/src/gen/java
+  - remote: buf.build/grpc/java:v1.77.0
+    out: backend/src/gen/java
+  - remote: buf.build/protocolbuffers/kotlin:v33.1
+    out: backend/src/gen/kotlin
+  - remote: buf.build/grpc/kotlin:v1.5.0
+    out: backend/src/gen/kotlin
+
+  - remote: buf.build/protocolbuffers/python:v33.1
+    out: generated
+  - remote: buf.build/grpc/python:v1.76.0
+    out: generated
+
+  - remote: buf.build/bufbuild/es:v2.10.1
+    out: frontend/gen
+  - remote: buf.build/connectrpc/query-es:v2.2.0
+    out: frontend/gen
+inputs:
+  - directory: proto

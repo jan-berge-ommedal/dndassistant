@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+message SpeechRequest{
+  string speech = 1;
+}
+message SpeechResponse {}
+
+message SubscribeRequest {}
+
+message SpeechEvent {
+  string speech = 1;
+}
+
+message PingRequest {
+  string message = 1;
+}
+message PingResponse {
+  string message = 1;
+}
+
+service SpeechService {
+  rpc Speech(SpeechRequest) returns(SpeechResponse);
+  rpc Subscribe(SubscribeRequest) returns(stream SpeechEvent);
+  rpc Ping(PingRequest) returns(PingResponse);
+}

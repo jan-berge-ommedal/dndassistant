@@ -1,12 +1,23 @@
 .idea/
+.DS_Store
+generated/
 
-# Python-generated files
+# python-stuff
 __pycache__/
 *.py[oc]
 build/
 dist/
 wheels/
 *.egg-info
+.venv/
 
-# Virtual environments
-.venv
+# kotlin-stuff
+.gradle
+.kotlin
+build
+backend/src/gen
+
+
+# npm-stuff
+node_modules/
+frontend/gen
